@@ -1,7 +1,12 @@
 // Global Operations
-const num1 = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; // store integers in a variable
-const operator = ["+", "-", "*", "/", "="]; // store operators as strings?
-const num2 = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; // store second integers in a variable
+const operators = {
+    "+": add, 
+    "-": subtract, 
+    "*": multiply, 
+    "/": divide, 
+    }; // store operators as objects
+const firstNumber = parseInt(getElementById("number")); // store integers in a variable
+const secondNumber = parseInt(getElementById("number")); // store second integers in a variable
 
 // Calculator functions
 const add = function(add1, add2) {
@@ -24,7 +29,17 @@ const divide = function(div1, div2) {
 }
 // console.log(divide(16, 4));
 
-function operate(operator, number1, number2) {
-    console.log(operator[0].add(number1, number2));
+function operate(operator, x, y) {
+        if (operator === operators[0].add) {
+            return add(x, y);
+        } else if (operator === operators[1].subtract) {
+            return subtract(x, y);
+        } else if (operator === operators[2].multiply) {
+            return multiply(x, y);
+        } else if (operator === operators[3].divide) {
+            return divide(x, y) 
+        } else {
+            return undefined;
+        }
 }
 // console.log(operate());
