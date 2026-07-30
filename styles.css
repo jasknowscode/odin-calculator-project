@@ -1,14 +1,35 @@
-div {
-    display: flex;
-    gap: 4px;
-    align-items: center;
+.container {
+    background-color: rgb(182, 212, 227);
+    border-radius: 8px;
+    width: 160px;
+    padding: 8px;
+    margin: 10px;
 }
 
-.number {
-    background-color: pink;
-    padding: 12px;
-    font-size: 24px;
-    display: flex;
+#calculator {
+    padding: 8px;
+    font-size: 18px;
     border-radius: 8px;
+    width: 160px;
+    display: flex;
+    flex-flow: row wrap;
+}
 
+#display {
+    height: 60px;
+    background-color: azure;
+    border-radius: 8px;
+    margin: 12px;
+    width: 135px;
+    display: block;
+}
+
+button {
+    margin: 4px;
+    width: 28px;
+    height: 28px;
+    border: 4px;
+    border-radius: 8px;
+    padding: 4px;
+    background-color: white;
 }
