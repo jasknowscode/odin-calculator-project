@@ -1,64 +1,69 @@
-const num = [];
-const firstNumber = parseInt(getElementById("number")); // store integers in a variable
-const secondNumber = parseInt(getElementById("number")); // store second integers in a variable
+const display = document.getElementById('display');
+const operatorBtn = document.getElementsByClassName('operator-btn');
 
-// Global Operations
 const operators = {
-    "+": (a, b) => a + b, 
-    "-": (a, b) => a - b, 
-    "*": (a, b) => a * b, 
-    "/": (a, b) => a / b,
-}; // store operators as objects that call the functions of each operation accepting 2 parameters
+  '+': add,
+  '-': subtract,
+  '*': multiply,
+  '/': divide,
+  '=': calculate,
+};
 
-function operate(operator, num1, num2) {
-        if (operators[operator]) {
-            return operators[operator](num1, num2);
-        }
-        return null;
-}
-// console.log(operate());
-
-function evaluateExpression() {
-    const parts = expression.match(/(\d+\.?\d*|[+\-*/])/g);
-    let result = parseFloat(parts[0]);
-    for (let i = 1; i < parts.length; i += 2) {
-        const operator = parts[i];
-        const nextNumber = parseFloat(parts[i + 1]);
-
-        if (operators[operator]) {
-            result = operators[operator](result, nextNumber);
-        }
-    return result;
-    }
-}
+function add(num1, num2) {
+    return num1 + num2;
+};
+function subtract(num1, num2) {
+    return num1 - num2;
+};
+function multiply(num1, num2) {
+    return num1 * num2;
+};
+function divide(num1, num2) {
+    return num1 / num2;
+};
 
 // Calculator functions
-const add = function(num1, num2) {
-    return num1 + num2;
+// Appends value to display where numbers and characters are shown
+function appendToDisplay(input){
+    display.value += input;
+};
+// Clear display functionality
+function clearDisplay(){
+    display.value='';
+};
+// Delete character functionality
+function deleteFromDisplay() {
+    display.value = display.value.slice(0, -1);
+};
+
+function positiveNegativeBtn() {
+};
+
+    // iterate over each key to assess any two numbers
+    // and evaluate two numbers and an operator for an operation
+    // num1, num2, operator => function
+    // from left to right in order of operation
+
+function calculate() {
+    let operation = display.value.match(/(\d+\.?\d*|[+\-*/])/g); 
+    let result = 0;
+
+    for (let i = 1; i < operation.length; i += 2) {
+        let operatorBtn = operation[i];
+        let num1 = parseFloat(operation[i - 1]);
+        let num2 = parseFloat(operation[i + 1]);
+
+        if (operatorBtn ===  '+') {
+            return result = add(result, num2);
+        } else if (operatorBtn === '-') {
+            return result = subtract(num1, num2);
+        } else if (operatorBtn === '*') {
+            return result = multiply(num1, num2);
+        } else if (operatorBtn === '/') {
+            return result = divide(num1, num2);
+        } else {
+            return result;
+        }
+    }
+    return display.value = result;
 }
-// console.log(add(1, 2));
-
-const subtract = function(num1, num2) {
-    return num1 - num2;
-}
-// console.log(subtract(1, 2));
-
-const multiply = function(num1, num2) {
-    return num1 * num2;
-}
-// console.log(multiply(3, 3));
-
-const divide = function(num1, num2) {
-    return num1 / num2;
-}
-// console.log(divide(16, 4));
-
-
-
-
-
-const btn = document.querySelectorAll('number').addEventListener((button) => (
-    btn.onclick
-));
-
-//
