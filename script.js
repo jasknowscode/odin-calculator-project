@@ -1,13 +1,6 @@
 const display = document.getElementById('display');
 const operatorBtn = document.getElementsByClassName('operator-btn');
 
-const operators = {
-  '+': add,
-  '-': subtract,
-  '*': multiply,
-  '/': divide,
-  '=': calculate,
-};
 
 function add(num1, num2) {
     return num1 + num2;
@@ -22,13 +15,21 @@ function divide(num1, num2) {
     return num1 / num2;
 };
 
+const operators = {
+  '+': add,
+  '-': subtract,
+  '*': multiply,
+  '/': divide,
+  '=': calculate,
+};
+
 // Calculator functions
 // Appends value to display where numbers and characters are shown
-function appendToDisplay(input){
+function appendToDisplay(input) {
     display.value += input;
 };
 // Clear display functionality
-function clearDisplay(){
+function clearDisplay() {
     display.value='';
 };
 // Delete character functionality
@@ -39,10 +40,12 @@ function deleteFromDisplay() {
 function positiveNegativeBtn() {
 };
 
-    // iterate over each key to assess any two numbers
-    // and evaluate two numbers and an operator for an operation
-    // num1, num2, operator => function
-    // from left to right in order of operation
+// iterate over each key to assess two numbers and an operator
+// And reassign index [i] to 2 indices to the right [i] = [i + 2]
+// compare operator in operation expression stored in variable 
+// Evaluate num1, num2, operator => result function
+// And return 
+// from left to right in order of operations
 
 function calculate() {
     let operation = display.value.match(/(\d+\.?\d*|[+\-*/])/g); 
@@ -54,16 +57,22 @@ function calculate() {
         let num2 = parseFloat(operation[i + 1]);
 
         if (operatorBtn ===  '+') {
-            return result = add(result, num2);
+            return result = add(num1, num2);
         } else if (operatorBtn === '-') {
             return result = subtract(num1, num2);
         } else if (operatorBtn === '*') {
             return result = multiply(num1, num2);
         } else if (operatorBtn === '/') {
+           if (num2 === 0) {
+            return result = "Err";
+           } else {
             return result = divide(num1, num2);
+           }
         } else {
-            return result;
+            return "Invalid";
         }
     }
-    return display.value = result;
+
+
 }
+console.log(result);
