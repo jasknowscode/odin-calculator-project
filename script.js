@@ -2,6 +2,11 @@ const display = document.getElementById('display');
 const operatorBtn = document.getElementsByClassName('operator-btn');
 
 
+// Appends value to display where numbers and characters are shown
+function appendToDisplay(input) {
+    display.value += input;
+};
+
 function add(num1, num2) {
     return num1 + num2;
 };
@@ -23,11 +28,29 @@ const operators = {
   '=': calculate,
 };
 
+
+
+function operation(buttonValue, number) {
+    let userInput = document.getElementById('display');
+    let number = parseFloat(userInput);
+    let button = document.querySelectorAll('operator-btn');
+    button += buttonValue;
+    for (i = 1; i < button.length; i += 2) {
+        if (button === '+/-') {
+            if (button === +number) {
+                return +number;
+            }   else {
+                return -number;
+            }
+        }   else if (button === '%') {
+            return number = parseFloat(1/100);
+        }   else if (button === '.') {
+            return userInput.number = number.slice('.');
+        }
+    }
+}
 // Calculator functions
-// Appends value to display where numbers and characters are shown
-function appendToDisplay(input) {
-    display.value += input;
-};
+
 // Clear display functionality
 function clearDisplay() {
     display.value='';
