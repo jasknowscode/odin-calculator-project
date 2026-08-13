@@ -1,10 +1,17 @@
 const display = document.getElementById('display');
 const operatorBtn = document.getElementsByClassName('operator-btn');
 
-
 // Appends value to display where numbers and characters are shown
 function appendToDisplay(input) {
     display.value += input;
+};
+// Clear display functionality
+function clearDisplay() {
+    display.value = '';
+};
+// Delete character functionality
+function deleteFromDisplay() {
+    display.value = display.value.slice(0, -1);
 };
 
 function add(num1, num2) {
@@ -27,75 +34,36 @@ const operators = {
   '/': divide,
   '=': calculate,
 };
-
-
-
-function operation(buttonValue, number) {
-    let userInput = document.getElementById('display');
-    let number = parseFloat(userInput);
-    let button = document.querySelectorAll('operator-btn');
-    button += buttonValue;
-    for (i = 1; i < button.length; i += 2) {
-        if (button === '+/-') {
-            if (button === +number) {
-                return +number;
-            }   else {
-                return -number;
-            }
-        }   else if (button === '%') {
-            return number = parseFloat(1/100);
-        }   else if (button === '.') {
-            return userInput.number = number.slice('.');
-        }
-    }
-}
-// Calculator functions
-
-// Clear display functionality
-function clearDisplay() {
-    display.value='';
-};
-// Delete character functionality
-function deleteFromDisplay() {
-    display.value = display.value.slice(0, -1);
-};
-
-function positiveNegativeBtn() {
-};
-
-// iterate over each key to assess two numbers and an operator
-// And reassign index [i] to 2 indices to the right [i] = [i + 2]
-// compare operator in operation expression stored in variable 
-// Evaluate num1, num2, operator => result function
-// And return 
-// from left to right in order of operations
+// write a function that executes everything you press '='
+// create two passes, reading left to right 
 
 function calculate() {
-    let operation = display.value.match(/(\d+\.?\d*|[+\-*/])/g); 
-    let result = 0;
+    let operation = display.value.match(/(\d+\.?\d*|[+\-*/])/g);
+    let result;
 
-    for (let i = 1; i < operation.length; i += 2) {
-        let operatorBtn = operation[i];
-        let num1 = parseFloat(operation[i - 1]);
+    let i = 1;
+    while (i < operation.length) {
+        let num1 = (i === 1) ? parseFloat(operation[i - 1]) : result;
         let num2 = parseFloat(operation[i + 1]);
-
-        if (operatorBtn ===  '+') {
-            return result = add(num1, num2);
-        } else if (operatorBtn === '-') {
-            return result = subtract(num1, num2);
-        } else if (operatorBtn === '*') {
-            return result = multiply(num1, num2);
-        } else if (operatorBtn === '/') {
-           if (num2 === 0) {
-            return result = "Err";
-           } else {
-            return result = divide(num1, num2);
-           }
+        let operatorPosition = operators[operation[i]];
+        result = operatorPosition(num1, num2);
+        
+        if (operation[i] === '*' || operation[i] === '/') {
+            operation.splice(i-1, 3, result);         
         } else {
-            return "Invalid";
+            i += 2;
         }
     }
 
 
-}
-console.log(result);
+    for (let i = 1; i < operation.length; i += 2) {
+        let num1 = (i === 1) ? parseFloat(operation[i - 1]) : result;
+        let num2 = parseFloat(operation[i + 1]);
+        let operatorPosition = operators[operation[i]];
+        result = operatorPosition(num1, num2);      
+    }
+    display.value = result;
+
+
+    return result;
+};
